@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Nady Hakeem | Digital Business Card</title>
+  <!-- Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (clean UI), Cairo (crisp Arabic 3D title), and Montserrat (bold 3D English title) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800;900&family=Inter:wght@400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       Base Typography & Full-Screen Scene
+    ========================================= */
+    :root {
+      --royal-blue: #0d47a1;
+      --deep-blue: #072c6b;
+      --ocean-top: #0284c7;
+      --ocean-mid: #06b6d4;
+      --ocean-shallow: #22d3ee;
+      --sand-light: #f6e0b5;
+      --sand-warm: #e8c382;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      background: #0284c7;
+      min-height: 100vh;
+    }
+
+    .font-arabic {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* =========================================
+       Layered Coastal Sky & Ocean Background
+    ========================================= */
+    .scene-container {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        #38bdf8 0%,
+        #7dd3fc 26%,
+        #bae6fd 42%,
+        #0284c7 43%,
+        #0891b2 58%,
+        #06b6d4 72%,
+        #22d3ee 80%,
+        #f6e0b5 86%,
+        #e5bc78 100%
+      );
+    }
+
+    /* Sun glow shimmer */
+    .sun-glow {
+      position: absolute;
+      top: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(520px, 90vw);
+      height: min(520px, 90vw);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(254, 240, 138, 0.25) 35%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+      animation: sunPulse 8s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes sunPulse {
+      0% { transform: translateX(-50%) scale(0.95); opacity: 0.75; }
+      100% { transform: translateX(-50%) scale(1.06); opacity: 1; }
+    }
+
+    /* =========================================
+       3D Extruded Typography (White & Royal Blue)
+    ========================================= */
+    .title-3d-arabic {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      -webkit-text-stroke: 2px #0d47a1;
+      text-shadow:
+        0 1px 0 #1565c0,
+        0 2px 0 #1256a8,
+        0 3px 0 #0f4c94,
+        0 4px 0 #0d47a1,
+        0 5px 0 #0a3880,
+        0 6px 0 #082d66,
+        0 7px 0 #06214d,
+        0 8px 0 #041738,
+        0 14px 22px rgba(4, 23, 56, 0.45);
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.35));
+    }
+
+    .title-3d-english {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 0.95;
+      letter-spacing: 0.05em;
+      -webkit-text-stroke: 2px #0d47a1;
+      text-shadow:
+        0 1px 0 #1565c0,
+        0 2px 0 #1256a8,
+        0 3px 0 #0f4c94,
+        0 4px 0 #0d47a1,
+        0 5px 0 #0a3880,
+        0 6px 0 #082d66,
+        0 7px 0 #06214d,
+        0 8px 0 #041738,
+        0 9px 0 #031129,
+        0 16px 26px rgba(4, 23, 56, 0.5);
+    }
+
+    .subtitle-3d {
+      color: #f0f9ff;
+      text-shadow:
+        0 2px 4px rgba(7, 44, 107, 0.75),
+        0 0 14px rgba(14, 165, 233, 0.65);
+    }
+
+    /* =========================================
+       Marine & Nature SVG Animations
+    ========================================= */
+    @keyframes whaleBreach {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    .animate-whale {
+      animation: whaleBreach 6.5s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes splashPulse {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .animate-splash {
+      animation: splashPulse 2.8s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes dolphinJump {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(-5deg); }
+    }
+
+    .animate-dolphin-1 {
+      animation: dolphinJump 3.8s ease-in-out infinite;
+    }
+
+    .animate-dolphin-2 {
+      animation: dolphinJump 4.3s ease-in-out 0.6s infinite;
+    }
+
+    @keyframes birdGlideLeft {
+      0% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(28px) translateY(-10px); }
+      100% { transform: translateX(0px) translateY(0px); }
+    }
+
+    @keyframes birdGlideRight {
+      0% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(-24px) translateY(-8px); }
+      100% { transform: translateX(0px) translateY(0px); }
+    }
+
+    .bird-left { animation: birdGlideLeft 9s ease-in-out infinite; }
+    .bird-right { animation: birdGlideRight 11s ease-in-out infinite; }
+    .bird-far { animation: birdGlideLeft 13s ease-in-out 1.2s infinite; }
+
+    @keyframes waveSway {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-2%); }
+    }
+
+    .animate-wave-1 { animation: waveSway 7s ease-in-out infinite; }
+    .animate-wave-2 { animation: waveSway 9s ease-in-out reverse infinite; }
+
+    @keyframes cloudDrift {
+      0% { transform: translateX(-12px); }
+      50% { transform: translateX(18px); }
+      100% { transform: translateX(-12px); }
+    }
+
+    .cloud-drift { animation: cloudDrift 16s ease-in-out infinite; }
+
+    @keyframes turtleFloat {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(6px, -4px); }
+    }
+
+    .animate-turtle { animation: turtleFloat 7s ease-in-out infinite; }
+
+    /* =========================================
+       Glassmorphic Digital Business Card
+    ========================================= */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 20px 50px rgba(3, 27, 68, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      animation: cardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Toast notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 100;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Social Button Hover Lift */
+    .social-btn {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+    .social-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(7, 44, 107, 0.2);
+    }
+    .social-btn:active {
+      transform: translateY(0px) scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <main class="scene-container flex flex-col items-center justify-between relative px-4 py-6 sm:py-8">
+
+    <!-- Sunlight Glow -->
+    <div class="sun-glow"></div>
+
+    <!-- Top Right: Language Toggle (EN / AR) & NFC Badge -->
+    <div class="w-full max-w-4xl flex items-center justify-between z-30 mb-2">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/55 backdrop-blur-md border border-white/70 text-[#0d47a1] text-xs font-semibold shadow-sm">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-500 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#0d47a1]"></span>
+        </span>
+        <span data-en="Connect Instantly" data-ar="تواصل فوراً">Connect Instantly</span>
+      </div>
+
+      <button
+        id="langToggle"
+        onclick="toggleLanguage()"
+        class="px-3.5 py-1.5 rounded-full bg-white/70 hover:bg-white backdrop-blur-md border border-white/80 text-[#0d47a1] text-xs font-bold shadow-sm transition cursor-pointer"
+        aria-label="Toggle Language"
+      >
+        عربي
+      </button>
+    </div>
+
+    <!-- Background Decorative SVG Layer: Clouds, Birds, Whale, Dolphins, Waves, Beach, Rocks & Cacti -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+
+      <!-- Soft Clouds -->
+      <svg class="absolute top-[6%] left-[5%] w-40 sm:w-56 opacity-75 cloud-drift" viewBox="0 0 200 70" fill="none">
+        <path d="M35 55h125c16 0 28-10 28-23 0-12-9-22-21-23-4-11-15-19-28-19-14 0-26 9-29 22-4-2-9-3-14-3-15 0-27 10-30 24C16 33 8 42 8 52c0 2 12 3 27 3z" fill="white" fill-opacity="0.78"/>
+      </svg>
+      <svg class="absolute top-[11%] right-[6%] w-36 sm:w-52 opacity-65 cloud-drift" style="animation-delay: -5s;" viewBox="0 0 200 70" fill="none">
+        <path d="M30 55h130c15 0 27-9 27-21 0-11-9-20-20-21-4-10-14-18-26-18-13 0-24 8-28 20-4-2-8-3-13-3-14 0-25 9-28 22C15 34 7 43 7 52c0 2 10 3 23 3z" fill="white" fill-opacity="0.72"/>
+      </svg>
+
+      <!-- Flying Seagulls / Albatrosses -->
+      <svg class="absolute top-[10%] left-[10%] w-20 sm:w-28 bird-left" viewBox="0 0 120 60" fill="none">
+        <path d="M8 14 C30 22, 46 28, 60 36 C76 26, 94 22, 114 34 C94 31, 76 34, 60 44 C44 35, 26 26, 8 14 Z" fill="#1e293b"/>
+        <path d="M22 19 C38 24, 50 29, 60 36 C72 28, 86 25, 102 31 C86 30, 72 32, 60 40 C48 33, 35 26, 22 19 Z" fill="#f8fafc"/>
+      </svg>
+
+      <svg class="absolute top-[16%] right-[12%] w-16 sm:w-24 bird-right" viewBox="0 0 120 60" fill="none">
+        <path d="M6 34 C26 22, 44 26, 60 36 C74 26, 90 18, 114 14 C94 24, 76 32, 60 42 C44 33, 26 32, 6 34 Z" fill="#334155"/>
+        <path d="M20 31 C36 25, 48 28, 60 36 C72 28, 84 22, 100 18 C84 26, 72 32, 60 39 C48 32, 34 30, 20 31 Z" fill="#f1f5f9"/>
+      </svg>
+
+      <svg class="absolute top-[24%] left-[28%] w-10 sm:w-14 bird-far opacity-80" viewBox="0 0 100 40" fill="none">
+        <path d="M5 24 Q28 4 50 22 Q72 4 95 24 Q72 16 50 28 Q28 16 5 24 Z" fill="#0f172a"/>
+      </svg>
+
+      <svg class="absolute top-[14%] right-[30%] w-9 sm:w-12 bird-left opacity-70" style="animation-delay: -3s;" viewBox="0 0 100 40" fill="none">
+        <path d="M5 22 Q28 6 50 20 Q72 6 95 22 Q72 15 50 25 Q28 15 5 22 Z" fill="#1e293b"/>
+      </svg>
+
+      <!-- Leaping Humpback Whale in Ocean Background -->
+      <div class="absolute top-[21%] sm:top-[18%] left-1/2 -translate-x-1/2 w-[260px] sm:w-[360px] md:w-[420px] opacity-95">
+        <svg viewBox="0 0 420 230" fill="none" class="w-full h-auto animate-whale">
+          <!-- Water splash behind whale -->
+          <g class="animate-splash">
+            <path d="M125 188 C135 160, 150 148, 168 158 C178 138, 198 135, 212 156 C228 142, 245 152, 252 175 C265 162, 280 170, 284 188 Z" fill="white" fill-opacity="0.88"/>
+            <circle cx="145" cy="148" r="5" fill="white" fill-opacity="0.85"/>
+            <circle cx="162" cy="136" r="3.5" fill="white" fill-opacity="0.8"/>
+            <circle cx="240" cy="134" r="4" fill="white" fill-opacity="0.8"/>
+            <circle cx="268" cy="150" r="5" fill="white" fill-opacity="0.75"/>
+          </g>
+          <!-- Whale Body -->
+          <path d="M190 198 C192 155, 206 108, 242 66 C268 36, 294 28, 306 34 C314 38, 312 48, 300 62 C278 88, 260 120, 248 168 C244 182, 240 192, 236 198 Z" fill="url(#whaleGrad)"/>
+          <!-- Whale Belly Pleats -->
+          <path d="M238 72 C258 46, 282 32, 302 36 C286 58, 268 86, 252 132 C242 156, 236 178, 232 194 C224 192, 218 188, 214 184 C222 142, 228 100, 238 72 Z" fill="url(#bellyGrad)" opacity="0.88"/>
+          <!-- Long Pectoral Fin -->
+          <path d="M238 78 C210 66, 178 56, 156 54 C150 53, 148 59, 154 64 C172 78, 198 88, 224 94 Z" fill="#1e293b"/>
+          <path d="M226 88 C202 82, 176 72, 158 62 C178 66, 204 74, 232 82 Z" fill="#e2e8f0" opacity="0.75"/>
+          <!-- Subtle Belly Lines -->
+          <path d="M250 110 C258 92, 268 74, 280 58" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M242 126 C250 104, 260 84, 272 66" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="whaleGrad" x1="190" y1="30" x2="310" y2="195" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="55%" stop-color="#1e3a5f"/>
+              <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            <linearGradient id="bellyGrad" x1="215" y1="36" x2="295" y2="194" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="65%" stop-color="#cbd5e1"/>
+              <stop offset="100%" stop-color="#64748b"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Playful Dolphins Jumping on Right -->
+      <svg class="hidden sm:block absolute top-[38%] right-[14%] w-24 sm:w-28 animate-dolphin-1" viewBox="0 0 120 70" fill="none">
+        <path d="M12 52 C28 18, 66 12, 92 34 C98 39, 102 42, 106 44 C96 46, 86 45, 78 40 C62 30, 42 32, 26 54 Z" fill="#1e3a5f"/>
+        <path d="M48 23 L54 8 L64 21 Z" fill="#1e3a5f"/>
+        <path d="M26 54 C42 34, 62 33, 76 42 C60 40, 42 44, 28 56 Z" fill="#e0f2fe"/>
+      </svg>
+
+      <svg class="hidden sm:block absolute top-[41%] right-[8%] w-20 sm:w-24 animate-dolphin-2 opacity-90" viewBox="0 0 120 70" fill="none">
+        <path d="M14 52 C30 20, 66 14, 90 36 C96 41, 100 44, 104 46 C94 48, 84 46, 76 41 C62 32, 42 34, 28 54 Z" fill="#0f294a"/>
+        <path d="M48 25 L54 12 L62 23 Z" fill="#0f294a"/>
+      </svg>
+
+      <!-- Subtle Ocean Horizon Line & Animated Waves -->
+      <svg class="absolute top-[42.5%] left-0 w-[104%] -ml-[2%] h-12 animate-wave-1 opacity-60" viewBox="0 0 1440 48" preserveAspectRatio="none">
+        <path d="M0 24 Q180 6, 360 24 T720 24 T1080 24 T1440 24 L1440 48 L0 48 Z" fill="#38bdf8" fill-opacity="0.45"/>
+      </svg>
+
+      <svg class="absolute bottom-[12%] left-0 w-[104%] -ml-[2%] h-20 animate-wave-2" viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0 36 Q180 8, 360 36 T720 36 T1080 36 T1440 36 L1440 80 L0 80 Z" fill="rgba(255,255,255,0.65)"/>
+        <path d="M0 50 Q240 24, 480 50 T960 50 T1440 50 L1440 80 L0 80 Z" fill="#f6e0b5"/>
+      </svg>
+
+      <!-- Sea Turtle Silhouette floating in turquoise shallows -->
+      <svg class="hidden md:block absolute bottom-[22%] right-[16%] w-16 opacity-35 animate-turtle" viewBox="0 0 80 50" fill="none">
+        <ellipse cx="40" cy="25" rx="18" ry="13" fill="#064e3b"/>
+        <circle cx="62" cy="25" r="6" fill="#065f46"/>
+        <path d="M46 13 C52 2, 62 4, 58 14 Z" fill="#065f46"/>
+        <path d="M46 37 C52 48, 62 46, 58 36 Z" fill="#065f46"/>
+        <path d="M24 18 C16 14, 14 18, 22 23 Z" fill="#065f46"/>
+        <path d="M24 32 C16 36, 14 32, 22 27 Z" fill="#065f46"/>
+      </svg>
+
+      <!-- Volcanic Rocks & Green Cacti on Left Coastline -->
+      <svg class="absolute bottom-0 left-0 w-44 sm:w-64 md:w-80 h-auto" viewBox="0 0 320 220" fill="none">
+        <!-- Volcanic dark rock base -->
+        <path d="M0 220 L0 120 Q45 100 88 130 Q140 150 185 182 Q245 198 300 220 Z" fill="#1f2937"/>
+        <path d="M0 220 L0 148 Q55 130 112 165 Q165 182 225 220 Z" fill="#111827"/>
+        <!-- Moss/Grass highlights -->
+        <path d="M10 132 Q48 116 86 140 Q118 158 142 175 Q95 162 45 148 Q18 145 10 132 Z" fill="#4d7c0f" opacity="0.85"/>
+        <!-- Tall Cactus 1 -->
+        <g transform="translate(36, 48)">
+          <rect x="14" y="10" width="14" height="82" rx="7" fill="#3f6212"/>
+          <path d="M14 52 C2 52, 2 34, 8 28 C12 24, 12 36, 12 42 C12 46, 14 46, 14 46" stroke="#3f6212" stroke-width="8" stroke-linecap="round"/>
+          <path d="M28 42 C40 42, 40 24, 34 18 C30 14, 30 28, 30 32 C30 36, 28 36, 28 36" stroke="#4d7c0f" stroke-width="7" stroke-linecap="round"/>
+          <rect x="18" y="14" width="4" height="72" rx="2" fill="#65a30d" opacity="0.7"/>
+        </g>
+        <!-- Small Cactus 2 -->
+        <g transform="translate(86, 86)">
+          <rect x="10" y="6" width="11" height="54" rx="5.5" fill="#4d7c0f"/>
+          <path d="M21 32 C30 32, 30 18, 25 14" stroke="#3f6212" stroke-width="6" stroke-linecap="round"/>
+          <rect x="13" y="10" width="3" height="44" rx="1.5" fill="#84cc16" opacity="0.65"/>
+        </g>
+      </svg>
+
+      <!-- Sandy Beach & Subtle Coastal Rocks on Right -->
+      <svg class="absolute bottom-0 right-0 w-44 sm:w-64 md:w-72 h-auto" viewBox="0 0 280 140" fill="none">
+        <path d="M280 140 L280 86 Q220 78 165 104 Q105 120 40 140 Z" fill="#334155" opacity="0.65"/>
+        <path d="M280 140 L280 100 Q235 94 188 118 Q145 128 95 140 Z" fill="#1e293b" opacity="0.75"/>
+      </svg>
+    </div>
+
+    <!-- =========================================
+         Main Foreground Content
+    ========================================= -->
+    <div class="relative z-20 flex flex-col items-center w-full max-w-md sm:max-w-lg my-auto pt-4 sm:pt-8">
+
+      <!-- 3D Typography Centerpiece ("حَكِيم" & "David Nady HAKEEM") -->
+      <header class="text-center mb-5 sm:mb-7 select-none">
+        <!-- Arabic 3D Accent Word -->
+        <div class="title-3d-arabic text-5xl sm:text-6xl md:text-7xl leading-none -mb-2 sm:-mb-3">
+          حَكِيم
+        </div>
+
+        <!-- First & Middle Name -->
+        <div class="subtitle-3d text-base sm:text-lg md:text-xl font-bold tracking-[0.22em] uppercase mt-2 mb-1">
+          David Nady
+        </div>
+
+        <!-- Big 3D Extruded Surname -->
+        <h1 class="title-3d-english text-5xl sm:text-6xl md:text-7xl uppercase">
+          HAKEEM
+        </h1>
+      </header>
+
+      <!-- Glassmorphic Digital Business Card (NFC Style) -->
+      <section class="glass-card w-full rounded-3xl p-5 sm:p-7 text-center">
+        <!-- Avatar / Monogram Badge -->
+        <div class="flex flex-col items-center -mt-12 sm:-mt-14 mb-4">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#0d47a1] via-[#0284c7] to-[#22d3ee] p-1 shadow-xl">
+            <div class="w-full h-full rounded-full bg-white/95 flex items-center justify-center border-2 border-white">
+              <span class="font-display font-black text-2xl sm:text-3xl text-[#0d47a1] tracking-tight">DH</span>
+            </div>
+          </div>
+          <h2 class="mt-3 text-xl sm:text-2xl font-bold text-slate-900">
+            David Nady Hakeem
+          </h2>
+          <p class="text-xs sm:text-sm font-medium text-sky-900/80 mt-0.5" data-en="Digital Business Card • Connect Everywhere" data-ar="بطاقة أعمال رقمية • تواصل في كل مكان">
+            Digital Business Card • Connect Everywhere
+          </p>
+        </div>
+
+        <!-- Primary Action Buttons: Save Contact (vCard) & Copy Link -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+          <button
+            onclick="downloadVCard()"
+            class="social-btn flex items-center justify-center gap-2 w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#0d47a1] to-[#0284c7] text-white font-semibold text-sm shadow-md cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <line x1="19" y1="8" x2="19" y2="14"/>
+              <line x1="22" y1="11" x2="16" y2="11"/>
+            </svg>
+            <span data-en="Save Contact" data-ar="حفظ جهة الاتصال">Save Contact</span>
+          </button>
+
+          <button
+            onclick="copyProfileLink()"
+            class="social-btn flex items-center justify-center gap-2 w-full py-3 px-4 rounded-2xl bg-white/90 hover:bg-white text-[#0d47a1] border border-sky-200 font-semibold text-sm shadow-sm cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span data-en="Copy Link" data-ar="نسخ الرابط">Copy Link</span>
+          </button>
+        </div>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px flex-1 bg-slate-300/80"></div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-slate-600" data-en="Social Profiles" data-ar="حسابات التواصل">Social Profiles</span>
+          <div class="h-px flex-1 bg-slate-300/80"></div>
+        </div>
+
+        <!-- Social Links Stack -->
+        <div class="flex flex-col gap-3">
+          <!-- X (Twitter) -->
+          <a
+            href="https://x.com/DavidNa74588898"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn flex items-center justify-between w-full px-4 py-3.5 rounded-2xl bg-slate-900 text-white font-semibold text-sm shadow-md"
+          >
+            <span class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </span>
+              <span data-en="Follow on X (Twitter)" data-ar="تابعني على X">Follow on X (Twitter)</span>
+            </span>
+            <svg class="w-4 h-4 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17l9.2-9.2M17 17V7H7"/>
+            </svg>
+          </a>
+
+          <!-- Facebook -->
+          <a
+            href="https://www.facebook.com/david.nady.hakim"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn flex items-center justify-between w-full px-4 py-3.5 rounded-2xl bg-[#1877F2] text-white font-semibold text-sm shadow-md"
+          >
+            <span class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </span>
+              <span data-en="Connect on Facebook" data-ar="تواصل عبر فيسبوك">Connect on Facebook</span>
+            </span>
+            <svg class="w-4 h-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17l9.2-9.2M17 17V7H7"/>
+            </svg>
+          </a>
+
+          <!-- Instagram -->
+          <a
+            href="https://www.instagram.com/david_nadi_hakim/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn flex items-center justify-between w-full px-4 py-3.5 rounded-2xl text-white font-semibold text-sm shadow-md"
+            style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);"
+          >
+            <span class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </span>
+              <span data-en="Follow on Instagram" data-ar="تابعني على إنستجرام">Follow on Instagram</span>
+            </span>
+            <svg class="w-4 h-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17l9.2-9.2M17 17V7H7"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- Subtle Footer -->
+    <footer class="relative z-20 mt-6 mb-1 text-center">
+      <p class="text-xs sm:text-sm font-semibold text-slate-900/75 bg-white/45 backdrop-blur-sm px-4 py-1 rounded-full border border-white/60">
+        David Nady Hakeem
+      </p>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-msg px-5 py-2.5 rounded-full bg-slate-900/90 text-white text-sm font-semibold shadow-xl backdrop-blur-md">
+    Link copied!
+  </div>
+
+  <script>
+    let currentLang = 'en';
+
+    /**
+     * Show a brief toast notification at the bottom of the screen
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    /**
+     * Generate and download a vCard (.vcf) for David Nady Hakeem
+     */
+    function downloadVCard() {
+      try {
+        const vcard = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:Hakeem;David;Nady;;',
+          'FN:David Nady Hakeem',
+          'TITLE:Digital Business Card',
+          'URL;TYPE=X:https://x.com/DavidNa74588898',
+          'URL;TYPE=Facebook:https://www.facebook.com/david.nady.hakim',
+          'URL;TYPE=Instagram:https://www.instagram.com/david_nadi_hakim/',
+          'NOTE:Connect with David Nady Hakeem - X: https://x.com/DavidNa74588898 | Facebook: https://www.facebook.com/david.nady.hakim | Instagram: https://www.instagram.com/david_nadi_hakim/',
+          'END:VCARD'
+        ].join('\r\n');
+
+        const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'David_Nady_Hakeem.vcf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast(currentLang === 'en' ? 'Contact card downloaded!' : 'تم تحميل بطاقة الاتصال!');
+      } catch (err) {
+        showToast(currentLang === 'en' ? 'Could not download contact' : 'تعذر تحميل جهة الاتصال');
+      }
+    }
+
+    /**
+     * Copy the current page URL using execCommand fallback for iFrame safety
+     */
+    function copyProfileLink() {
+      const shareText = window.location.href || 'https://www.facebook.com/david.nady.hakim';
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = shareText;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.focus();
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(currentLang === 'en' ? 'Link copied to clipboard!' : 'تم نسخ الرابط!');
+      } catch (err) {
+        showToast(currentLang === 'en' ? 'Failed to copy link' : 'فشل نسخ الرابط');
+      }
+    }
+
+    /**
+     * Toggle UI labels between English and Arabic
+     */
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      const toggleBtn = document.getElementById('langToggle');
+      toggleBtn.textContent = currentLang === 'en' ? 'عربي' : 'English';
+
+      document.querySelectorAll('[data-en][data-ar]').forEach((el) => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+
+      document.documentElement.lang = currentLang;
+    }
+  </script>
+</body>
+</html>
